@@ -1,0 +1,189 @@
+/* ---------- 1. Design tokens (colours live in one place) ---------- */
+:root {
+  --bg: #0b0b1a;
+  --purple: #8b5cf6;
+  --blue: #3b82f6;
+  --text: #e8e8f5;
+  --muted: #9a9ab8;
+  --good: #34d399;
+  --bad: #f87171;
+  --gradient: linear-gradient(135deg, var(--purple), var(--blue));
+}
+
+/* ---------- 2. Reset & page layout ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at top, #1a1440, var(--bg) 60%);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ---------- 3. Floating background blobs ---------- */
+.blob {
+  position: fixed;
+  width: 340px; height: 340px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.45;
+  z-index: 0;
+  animation: float 9s ease-in-out infinite alternate;
+}
+.blob-1 { background: var(--purple); top: -80px; left: -80px; }
+.blob-2 { background: var(--blue); bottom: -100px; right: -80px; animation-delay: -4s; }
+
+@keyframes float {
+  to { transform: translate(40px, 50px) scale(1.15); }
+}
+
+/* ---------- 4. Glassmorphism card ---------- */
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  padding: 36px 28px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  animation: rise 0.7s ease-out;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(30px); }
+}
+
+.title { font-size: clamp(2rem, 8vw, 2.8rem); font-weight: 800; line-height: 1.1; }
+.title span {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.subtitle { margin: 10px 0 22px; color: var(--muted); }
+
+/* ---------- 5. Attempts + progress bar ---------- */
+.stats { text-align: left; font-size: 0.95rem; margin-bottom: 8px; color: var(--muted); }
+.stats strong { color: var(--text); }
+
+.progress {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--gradient);
+  border-radius: 99px;
+  transition: width 0.4s ease, background 0.4s ease;
+}
+.progress-fill.danger { background: linear-gradient(90deg, #f59e0b, var(--bad)); }
+
+/* ---------- 6. Input + buttons ---------- */
+.input-row { display: flex; gap: 10px; }
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  font-size: 1.15rem;
+  text-align: center;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus { border-color: var(--purple); box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.3); }
+input:disabled { opacity: 0.5; }
+
+/* Hide the browser's tiny up/down arrows on number inputs */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+input[type="number"] { -moz-appearance: textfield; }
+
+.btn {
+  padding: 14px 22px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+}
+.btn:hover:not(:disabled) { transform: translateY(-2px); }
+.btn:active:not(:disabled) { transform: scale(0.96); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-primary { background: var(--gradient); box-shadow: 0 8px 22px rgba(99, 102, 241, 0.45); }
+.btn-primary:hover:not(:disabled) { box-shadow: 0 12px 30px rgba(99, 102, 241, 0.65); }
+
+.btn-secondary {
+  width: 100%;
+  margin-top: 24px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.btn-secondary:hover { background: rgba(255, 255, 255, 0.08); }
+
+/* ---------- 7. Feedback messages ---------- */
+.feedback { margin-top: 20px; min-height: 1.6em; font-size: 1.25rem; font-weight: 700; }
+.feedback.high, .feedback.low, .feedback.error { color: var(--bad); }
+.feedback.win { color: var(--good); font-size: 1.4rem; }
+.feedback.pop { animation: pop 0.35s ease; }
+.feedback.shake { animation: shake 0.4s ease; }
+.hint { min-height: 1.4em; margin-top: 6px; color: var(--muted); }
+
+@keyframes pop { 50% { transform: scale(1.12); } }
+@keyframes shake {
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+/* ---------- 8. Guess history chips ---------- */
+.history { margin-top: 22px; text-align: left; }
+.history h2 { font-size: 0.85rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; min-height: 34px; }
+.chips li {
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: rgba(139, 92, 246, 0.25);
+  border: 1px solid rgba(139, 92, 246, 0.5);
+  animation: pop 0.35s ease;
+}
+.chips li.correct { background: rgba(52, 211, 153, 0.25); border-color: var(--good); }
+
+/* ---------- 9. Confetti celebration ---------- */
+#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 10; overflow: hidden; }
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  width: 10px; height: 16px;
+  animation: fall linear forwards;
+}
+@keyframes fall {
+  to { transform: translateY(105vh) rotate(720deg); opacity: 0.8; }
+}
+
+/* ---------- 10. Small screens ---------- */
+@media (max-width: 420px) {
+  .card { padding: 28px 18px; }
+  .btn { padding: 14px 16px; }
+}

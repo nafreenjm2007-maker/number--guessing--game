@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Makes the page scale correctly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Number Guessing Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Decorative glowing blobs behind the card -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <!-- Container where confetti pieces are added on a win -->
+  <div id="confetti" aria-hidden="true"></div>
+
+  <main class="card">
+    <h1 class="title">Guess <span>the Number</span></h1>
+    <p class="subtitle">I'm thinking of a number between <strong>1</strong> and <strong>100</strong>.</p>
+
+    <!-- Attempts counter + progress bar -->
+    <div class="stats">
+      <span>Attempts: <strong id="attempts">0</strong> / <span id="maxAttempts">10</span></span>
+    </div>
+    <div class="progress" role="progressbar" aria-label="Attempts used">
+      <div id="progressBar" class="progress-fill"></div>
+    </div>
+
+    <!-- Input + Guess button -->
+    <div class="input-row">
+      <input id="guessInput" type="number" min="1" max="100" placeholder="Enter 1 - 100" autocomplete="off" />
+      <button id="guessBtn" class="btn btn-primary">Guess</button>
+    </div>
+
+    <!-- Feedback message (aria-live lets screen readers announce changes) -->
+    <p id="feedback" class="feedback" aria-live="polite">Make your first guess!</p>
+    <p id="hint" class="hint"></p>
+
+    <!-- Previously guessed numbers -->
+    <div class="history">
+      <h2>Your guesses</h2>
+      <ul id="guessList" class="chips"></ul>
+    </div>
+
+    <button id="restartBtn" class="btn btn-secondary">New Game</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
